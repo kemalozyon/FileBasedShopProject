@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing Page</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-btn">Main Page</a>
+        <a href="/admin/add-product" class="nav-btn">Add Product</a>
+    </nav>
+
+    <div class="container">
+        <div id="mainPage" class="grid">
+            <% data.forEach(d=> { %>
+                <div class="product-card">
+                    <div class="product-image"><%- d.productImage %></div>
+                    <div class="product-info">
+                        <h3 class="product-title"><%- d.productName %></h3>
+                        <div class="product-price">$<%- d.productPrice %></div>
+                    </div>
+                </div>
+                <% })%>
+
+        </div>
+    </div>
+</body>
+
+</html>

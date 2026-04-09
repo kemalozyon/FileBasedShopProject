@@ -1,0 +1,20 @@
+{
+  "name": "shopproject",
+  "version": "1.0.0",
+  "description": "It is a Shop app to practice backend",
+  "license": "ISC",
+  "author": "Kemal Ozyon",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app"
+  },
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
