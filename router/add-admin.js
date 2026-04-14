@@ -1,56 +1,18 @@
 import express from "express"
-import Product from "../model/product.js"
+import { add_product, deleteProduct, editProduct, openEditForm, postProduct, showProduct } from "../controller/admin_router_controller.js"
 
 const router = express.Router()
 
+router.get("/add-product", add_product)
 
-router.get("/add-product", (req, res) => {
-    res.render("admin/addProd")
-})
+router.post("/add-product", postProduct)
 
+router.get("/products", showProduct)
 
-router.post("/add-product", async (req, res) => {
-    const body = req.body
+router.get("/edit-product/:id", openEditForm)
 
-    const myObj = new Product(body.title, body.price, body.image, body.description);
-    myObj.save()
-    console.log(myObj)
-    res.redirect("/")
-})
+router.post("/edit-product/:id", editProduct)
 
-router.get("/products", async (req, res) => {
-
-    const data = await Product.fetchAll();
-
-    res.render("admin/products", {data})
-})
-
-router.get("/edit-product/:id", async (req, res) => {
-    const data = await Product.fetchAll();
-    const id = req.params.id;
-
-    const myProduct = data.find( d => d.id == id);
-
-    res.render("admin/edit-product", {data: myProduct})
-})
-
-router.post("/edit-product/:id", (req, res) => {
-    const updatedValues = req.body;
-    const id = req.params.id;
-    console.log(updatedValues);
-    
-    const newValue = new Product(updatedValues.title, updatedValues.price, updatedValues.image, updatedValues.description)
-
-    newValue.editValue(id, newValue)
-
-    res.redirect("/")
-
-})
-
-router.get("/delete-product/:id", async (req, res) => {
-    const id = req.params.id
-    await Product.deleteValue(id)
-    res.redirect("/admin/products")
-})
+router.get("/delete-product/:id", deleteProduct)
 
 export default router;
