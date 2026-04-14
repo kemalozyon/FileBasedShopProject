@@ -1,6 +1,8 @@
 import {writeFile, readFile} from "fs/promises"
 import rootPath from "../utils/path.js";
 import path from "path";
+import { v4 as uuidv4} from "uuid";
+import { write } from "fs";
 
 const myFile = path.join(rootPath, "data", "mydata.json")
 
@@ -11,16 +13,16 @@ class Product {
         this.price = price;
         this.image = image
         this.description = description
-
-    }
+}
 
     async save(){
         const products = await Product.fetchAll()
-
+        const id = uuidv4();
         products.push({
-            productName: this.title,
-            productPrice: this.price,
-            productImage: this.image,
+            id: id,
+            title: this.title,
+            price: this.price,
+            image: this.image,
             description: this.description
         })
 
@@ -30,6 +32,33 @@ class Product {
             }
         })
 
+    }
+
+     async editValue(id, updatedValue){
+        try{
+            const product = await Product.fetchAll()
+
+            const index = product.findIndex(p => p.id == id);
+
+            if(index === -1 ){
+                console.log("There is no item in this id");
+                
+                return null;
+            }
+
+            product[index] = {
+                id: id, ...updatedValue
+            }
+            await writeFile(myFile, JSON.stringify(product, null, 2), (err) => {
+                if(err) {
+                    console.log(err);
+                }
+            })
+
+        }catch (err){
+            console.log(err);
+            
+        }
     }
 
     static async fetchAll(){

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-btn">Main Page</a>
+        <a href="/products" class="nav-btn">Products</a>
+        <a href="/cart" class="nav-btn">Cart</a>
+        <a href="/admin/add-product" class="nav-btn">Add Product</a>
+        <a href="/admin/products" class="nav-btn">Admin Products</a>
+    </nav>
+
+    <div class="container">
+        <% if (data.length> 0) {%>
+            <div id="mainPage" class="grid">
+                <% data.forEach(d=> { %>
+
+
+                    <div class="product-card">
+                        <div class="product-image"><img src="<%- d.image %>" alt=""></div>
+                        <div class="product-info">
+                            <h3 class="product-title"><%- d.title %></h3>
+                            <div class="product-price">$<%- d.price %>
+                                    <p class="count"><%= d.count %></p>
+                                    <form action="/cart/<%= d.id %>" method="post">
+                                        <button type="submit" class="nav-btn">Add To Cart</button>
+                                    </form>
+                            </div>
+                            <div class="totalPrice">
+                                <p>Total Price: $<%= d.totalPrice %></p>
+                            </div>
+                        </div>
+                    </div>
+                    <% })%>
+                        <% }else {%>
+                            <h1 class="warning">No Data!</h1>
+                            <%}%>
+
+            </div>
+    </div>
+
+
+</body>
+
+</html>
