@@ -15,6 +15,19 @@ class Product {
         this.description = description
 }
 
+    static async deleteValue(id){
+        const products = await Product.fetchAll();
+        
+        const result = products.filter(p => p.id !== id)
+
+        await writeFile(myFile, JSON.stringify(result, null, 2), (err) => {
+            if(err){
+                console.log(err);
+            }
+        })
+
+    }
+
     async save(){
         const products = await Product.fetchAll()
         const id = uuidv4();

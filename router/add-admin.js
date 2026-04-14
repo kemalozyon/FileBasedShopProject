@@ -47,4 +47,10 @@ router.post("/edit-product/:id", (req, res) => {
 
 })
 
+router.get("/delete-product/:id", async (req, res) => {
+    const id = req.params.id
+    await Product.deleteValue(id)
+    res.redirect("/admin/products")
+})
+
 export default router;

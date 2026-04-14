@@ -27,14 +27,7 @@
             <h3 class="product-title">
                 <%= myObj.title %>
             </h3>
-            <div class="product-price">$<%= myObj.price %>
-                    <form action="/cart/<%= myObj.id %>" method="post" style="display: inline;">
-                        <input type="hidden" name="url" value="http://uzun-link.com">
-                        <button type="submit" class="link-gorunumlu-buton">
-                            Tıkla ve POST At
-                        </button>
-                    </form>
-            </div>
+            <div class="product-price-detailed">$<%= myObj.price %></div>
             <div class="product-description">
                 <%= myObj.description %>
             </div>
